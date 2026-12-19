@@ -1,0 +1,29 @@
+name: Publish VidoGrid MCP
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [server.json, .github/workflows/publish.yml]
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    if: github.repository == 'vidogrid/vidogrid-mcp' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - name: Verify and publish the remote server manifest
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 2 https://github.com/modelcontextprotocol/registry/releases/download/v1.8.38/mcp-publisher_linux_amd64.tar.gz -o mcp.tar.gz
+          echo 'c557e5c544e38d598f39db471d79deb9380fbf59e4dd8257360fdd5ad955b4a9  mcp.tar.gz' | sha256sum -c -
+          tar xzf mcp.tar.gz mcp-publisher
+          ./mcp-publisher validate
+          ./mcp-publisher login github-oidc
+          ./mcp-publisher publish
