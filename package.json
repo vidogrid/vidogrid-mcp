@@ -1,0 +1,38 @@
+{
+  "name": "vidogrid",
+  "version": "1.0.0",
+  "description": "Print client configuration and verify OAuth discovery for the VidoGrid MCP server for image, video and audio creation.",
+  "homepage": "https://vidogrid.org/mcp",
+  "author": "VidoGrid <support@vidogrid.org>",
+  "bugs": {
+    "email": "support@vidogrid.org",
+    "url": "https://github.com/vidogrid/vidogrid-mcp/issues"
+  },
+  "license": "MIT",
+  "keywords": [
+    "vidogrid",
+    "mcp",
+    "model-context-protocol",
+    "video",
+    "image",
+    "audio",
+    "oauth"
+  ],
+  "bin": {
+    "vidogrid": "cli.mjs"
+  },
+  "files": [
+    "cli.mjs",
+    "discovery.mjs"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vidogrid/vidogrid-mcp.git"
+  }
+}

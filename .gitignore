@@ -1,0 +1,22 @@
+.env
+.env.*
+!.env.example
+.npmrc
+*.pem
+*.key
+*.p12
+*.db
+*.sqlite
+*.sqlite3
+*.log
+*.tgz
+.DS_Store
+node_modules/
+.mcpregistry*
+.mcp-publisher*
+
+# Generated build and localization files
+.output/
+.nitro/
+src/paraglide/
+src/routeTree.gen.ts

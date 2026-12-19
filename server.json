@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.vidogrid/vidogrid-mcp",
+  "title": "VidoGrid MCP",
+  "description": "Create images, videos, narration and music, estimate costs and track generation jobs with VidoGrid.",
+  "version": "1.0.0",
+  "websiteUrl": "https://vidogrid.org/mcp",
+  "repository": {
+    "url": "https://github.com/vidogrid/vidogrid-mcp",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.vidogrid.org/mcp"
+    }
+  ]
+}
